@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier un utilisateur</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #333; }
+        .container { max-width: 480px; margin: 60px auto; padding: 0 20px; }
+        .card { background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+                padding: 36px 40px; }
+        h2 { color: #2c3e50; margin-bottom: 28px; font-size: 1.5rem; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; color: #555; }
+        input[type="text"] {
+            width: 100%; padding: 10px 14px; border: 1px solid #ccd1d9;
+            border-radius: 6px; font-size: 1rem; transition: border-color .2s;
+        }
+        input[type="text"]:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,.15); }
+
+        .error { color: #e74c3c; font-size: 0.85rem; margin-top: 4px; }
+
+        .btn-submit {
+            width: 100%; padding: 12px; background: #3498db; color: #fff;
+            border: none; border-radius: 6px; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: background .2s;
+        }
+        .btn-submit:hover { background: #2980b9; }
+
+        .back-link { display: block; text-align: center; margin-top: 16px;
+                     color: #3498db; text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>✏️ Modifier l'utilisateur</h2>
+
+        <!--/*
+          th:action="@{/update/{id}(id=${user.id})}" → URL dynamique avec l'id
+          th:object="${user}"                         → pré-remplit le formulaire avec les données existantes
+        */-->
+        <form action="#"
+              th:action="@{/update/{id}(id=${user.id})}"
+              th:object="${user}"
+              method="post">
+
+            <!-- Champ Nom (pré-rempli avec th:field) -->
+            <div class="form-group">
+                <label for="name">Nom</label>
+                <input type="text" th:field="*{name}" id="name" placeholder="Entrez le nom">
+                <span th:if="${#fields.hasErrors('name')}"
+                      th:errors="*{name}" class="error"></span>
+            </div>
+
+            <!-- Champ Email (pré-rempli) -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" th:field="*{email}" id="email" placeholder="Entrez l'email">
+                <span th:if="${#fields.hasErrors('email')}"
+                      th:errors="*{email}" class="error"></span>
+            </div>
+
+            <input type="submit" class="btn-submit" value="💾 Enregistrer les modifications">
+        </form>
+
+        <a class="back-link" href="/">← Retour à la liste</a>
+    </div>
+</div>
+</body>
+</html>
